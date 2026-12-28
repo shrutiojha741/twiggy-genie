@@ -1,59 +1,135 @@
-﻿<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Twiggy Genie</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twiggy Genie | Food, with a little magic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#2b1638;--brinjal:#4a2160;--haldi:#f5b81c;--leaf:#17663f;--mist:#f2eff7;--paper:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--mist);color:var(--ink);font:16px/1.5 'Bricolage Grotesque',system-ui,sans-serif}
-header{background:var(--brinjal);color:#fff;padding:20px max(16px,calc(50% - 360px))}h1{margin:0;font-size:2rem;font-weight:800}
-header p{margin:0}main{max-width:720px;margin:auto;padding:16px}
-label{display:block;margin:10px 0}input,select{font:inherit;padding:10px;border:1px solid #bbaecb;border-radius:8px}
-button{font:inherit;font-weight:800;border:0;border-radius:8px;padding:10px 18px;background:var(--haldi);color:var(--ink);cursor:pointer}
-button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
-.al label{display:inline-block;margin:4px 12px 4px 0}
-.msg{white-space:pre-wrap;padding:10px 14px;border-radius:14px;margin:8px 0;max-width:85%;width:fit-content;background:var(--paper)}
-.me{margin-left:auto;background:var(--brinjal);color:#fff}
-.receipt{font-family:ui-monospace,monospace;font-size:14px;border-top:6px dashed var(--leaf);border-bottom:6px dashed var(--leaf);border-radius:0}
-.trace{font-size:13px;color:#675575}
-#bar{display:flex;gap:8px;position:sticky;bottom:0;background:var(--mist);padding:12px 0}#text{flex:1;min-width:0}
-[hidden]{display:none!important}
-</style></head><body>
-<header><h1>Twiggy Genie</h1><p>Food ordering that checks your diet and asks before it orders.</p></header>
+:root{--ink:#281536;--purple:#4b2161;--violet:#80519b;--gold:#f4bd35;--mint:#e2f5eb;--line:#eadfee;--muted:#796d80}*{box-sizing:border-box}body{margin:0;background:#fbf8fc;color:var(--ink);font:15px "DM Sans",sans-serif}button,input,select{font:inherit}button{cursor:pointer;font-weight:800;border:0;border-radius:12px;padding:11px 16px}button:disabled{opacity:.5}.primary{background:var(--gold);color:#2b1835}.secondary{background:#fff;border:1px solid var(--line);color:var(--purple)}.top{height:72px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,20px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.brand{font:800 22px Manrope;color:var(--ink)}.brand span{color:var(--violet)}.top nav{display:flex;gap:22px}.top nav a{color:var(--purple);text-decoration:none;font-weight:700}.hero{background:radial-gradient(circle at 85% 20%,#82589c,transparent 30%),linear-gradient(115deg,#351346,#70428f);color:white}.hero-in{max-width:1150px;margin:auto;padding:58px 24px;display:grid;grid-template-columns:1fr 300px;gap:25px;align-items:center}.eyebrow{font-size:11px;letter-spacing:1.5px;font-weight:800;color:#ffe18a}.hero h1{font:800 clamp(36px,5vw,58px)/1.08 Manrope;margin:14px 0}.hero h1 em{color:#ffda77;font-style:normal}.hero p{color:#eadcf1;max-width:560px}.search{display:flex;background:#fff;border-radius:15px;padding:6px;max-width:620px}.search input{flex:1;min-width:0;border:0;padding:12px;outline:0}.search button{background:var(--gold)}.hero-genie{text-align:center;font-size:130px;animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-10px)}}main{max-width:1150px;margin:auto;padding:20px 24px}.profile{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);padding:15px 18px;border-radius:16px}.muted{color:var(--muted);font-size:12px}.section{padding:30px 0 8px}.section h2{font:800 24px Manrope;margin:0 0 5px}.categories,.filters{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.cat,.filter{background:#fff;border:1px solid var(--line);border-radius:99px;padding:10px 14px}.cat.active,.filter.active{background:var(--purple);color:white}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.restaurant{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;transition:.2s}.restaurant:hover{transform:translateY(-4px);box-shadow:0 12px 30px #32174416}.food-art{height:175px;display:block;position:relative;overflow:hidden;background:#f1e5d9}.food-art img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .45s ease}.restaurant:hover .food-art img{transform:scale(1.06)}.food-art:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(35,18,43,.18));pointer-events:none}.food-art .open{z-index:1;box-shadow:0 2px 10px #24102f18}.dish-photo{width:104px;height:104px;flex:0 0 104px;object-fit:cover;border-radius:12px;background:#f4edf8}.dish{align-items:flex-start}.dish-info{min-width:0}.dish-info .price{margin:7px 0}.dish-info .add{margin-top:3px}@media(max-width:540px){.food-art{height:155px}.dish-photo{width:88px;height:88px;flex-basis:88px}}.open{position:absolute;left:10px;top:10px;background:#fff;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:800}.rest-body{padding:14px}.rest-row{display:flex;justify-content:space-between;gap:8px;font-weight:800}.rating{color:#176b48;background:#e4f5e9;border-radius:6px;padding:3px 6px;font-size:11px}.restaurant-banner{position:relative;height:230px;border-radius:16px;overflow:hidden;margin:0 0 18px;background:#3b2048}.restaurant-banner img{width:100%;height:100%;object-fit:cover;display:block}.restaurant-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(27,12,37,.82),rgba(27,12,37,.12))}.restaurant-banner-copy{position:absolute;z-index:1;left:22px;right:22px;bottom:20px;color:white}.restaurant-banner-copy h2{font:800 clamp(24px,4vw,34px) Manrope;margin:0 0 7px}.restaurant-banner-copy p{margin:0;color:#f4eaf8;font-size:13px}.restaurant-banner-top{position:absolute;z-index:2;top:12px;right:12px}.restaurant-banner-top button{background:rgba(255,255,255,.94);color:var(--purple)}@media(max-width:540px){.restaurant-banner{height:185px}.restaurant-banner-copy{left:15px;bottom:15px}}
+.menu{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:20px}.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:15px}.dish{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px}.dish-emoji{font-size:34px;background:#f4edf8;border-radius:12px;padding:12px}.dish-info{flex:1}.dish-info strong{display:block}.dish-info small{color:var(--muted)}.price{font-weight:800;color:var(--purple)}.add{background:#fff;border:1px solid #9469aa;color:var(--purple);padding:7px 12px}.trust{background:var(--mint);color:#216246;border-radius:12px;padding:12px;margin-top:16px;font-size:12px}.chat-fab{position:fixed;right:22px;bottom:20px;width:62px;height:62px;border-radius:20px;background:linear-gradient(140deg,#4b2161,#8453a0);color:white;font-size:27px;z-index:12;box-shadow:0 10px 28px #4b216155}.chat{position:fixed;right:22px;bottom:95px;width:min(370px,calc(100vw - 30px));height:490px;background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 55px #24102f35;z-index:12;display:flex;flex-direction:column;overflow:hidden}.chat-head{background:linear-gradient(120deg,#351346,#71448a);color:white;padding:14px;display:flex;justify-content:space-between}.log{padding:12px;overflow:auto;flex:1;background:#fbf8fc}.msg{background:white;border-radius:12px;padding:10px;margin:7px 0;white-space:pre-wrap;font-size:13px;max-width:90%}.msg.me{margin-left:auto;background:var(--purple);color:white}.receipt{background:#f3fbf6;border:1px dashed #57a27a;font-family:monospace;max-width:100%}.chat form{display:flex;gap:7px;padding:10px;border-top:1px solid var(--line)}.chat input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px}.cart{position:fixed;inset:0;background:#170d1e70;z-index:20;display:none;justify-content:flex-end}.cart.show{display:flex}.cart-panel{background:white;width:min(420px,100%);height:100%;padding:20px;overflow:auto}.cart-line{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}.modal{position:fixed;inset:0;background:#1d1028a6;z-index:30;display:grid;place-items:center;padding:16px}.modal-card{width:min(500px,100%);background:#fff;border-radius:22px;padding:24px}.modal-card h2{margin:0;font:800 25px Manrope}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font-size:12px;font-weight:800;margin:12px 0 5px}.field input,.field select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px}.allergens{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;margin:12px 0}.hidden{display:none!important}.empty{padding:28px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:14px;grid-column:1/-1}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#281536;color:white;padding:10px 16px;border-radius:30px;z-index:50;display:none}footer{text-align:center;color:#92869a;padding:35px;font-size:11px}@media(max-width:760px){.hero-in{grid-template-columns:1fr}.hero-genie{display:none}.top nav{display:none}.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:540px){main{padding:15px}.hero-in{padding:42px 18px}.grid,.menu-grid,.fields{grid-template-columns:1fr}.profile{align-items:flex-start;gap:10px}.food-art{height:115px}.chat{right:10px;bottom:85px}.chat-fab{right:12px;bottom:12px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">🧞 twiggy <span>genie</span></div><nav><a href="#restaurants">Restaurants</a><a href="#categories">Explore food</a><a href="#genie">Your Genie</a></nav><button class="secondary" id="cartOpen">🛒 Basket <b id="cartCount">0</b></button></header>
+<section class="hero"><div class="hero-in"><div><div class="eyebrow">✦ YOUR CRAVINGS, OUR LITTLE MAGIC</div><h1>Good food. Great mood.<br><em>Zero guesswork.</em></h1><p>Discover restaurants, explore menus and let your personal Genie help you order safely.</p><div class="search"><input id="searchInput" placeholder="Search restaurants or cuisines"><button id="searchBtn">Find food →</button></div><p class="muted">🛡️ Diet, allergens and budget checks before checkout.</p></div><div class="hero-genie">🧞‍♀️</div></div></section>
 <main>
-<section id="setup"><h2>Tell Genie how you eat</h2>
-<label>Diet <select id="diet"><option value="veg">Vegetarian</option><option value="jain">Jain</option><option value="eggetarian">Eggetarian</option><option value="nonveg">Non-vegetarian</option></select></label>
-<label>City <select id="city"><option>Bengaluru</option><option>Mumbai</option><option selected>Delhi</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option></select></label>
-<label>Budget per order (Rs) <input id="budget" type="number" min="1" value="800"></label>
-<fieldset class="al"><legend>Allergens to avoid</legend></fieldset>
-<p><button id="start">Start ordering</button></p></section>
-<section id="chat" hidden><div id="log" aria-live="polite"></div>
-<form id="bar"><input id="text" aria-label="Message" placeholder="I want a dosa under 500 rupees" autocomplete="off"><button id="send">Send</button></form></section>
-<p id="error" role="alert"></p>
+<div class="profile"><div><b id="profileSummary">Set your food preferences</b><div class="muted" id="profileSub">Genie uses these to find suitable dishes.</div></div><button class="secondary" id="editProfile">Edit profile</button></div>
+<section class="section" id="categories"><h2>What are you craving?</h2><div class="muted">Choose a cuisine to explore restaurants.</div><div class="categories"><button class="cat active" data-cuisine="">🍽️ All</button><button class="cat" data-cuisine="South Indian">🥞 South Indian</button><button class="cat" data-cuisine="North Indian">🫓 North Indian</button><button class="cat" data-cuisine="Chinese">🥡 Chinese</button><button class="cat" data-cuisine="Italian">🍕 Italian</button><button class="cat" data-cuisine="Biryani">🍛 Biryani</button><button class="cat" data-cuisine="Dessert">🍰 Desserts</button></div></section>
+<section class="section" id="restaurants"><h2>Restaurants around your cravings</h2><div class="muted" id="caption">Real listings from your selected city.</div><div class="filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="open">Open now</button><button class="filter" data-filter="veg">Vegetarian options</button><button class="filter" data-filter="rating">4.0+ rated</button></div><div class="grid" id="restaurantGrid"><div class="empty">Set your preferences to discover restaurants.</div></div><div class="menu hidden" id="menuPanel"></div></section>
+<section class="section" id="genie"><h2>Your own food Genie 🧞‍♀️</h2><p class="muted">Ask for recommendations, tell Genie what you crave, or request help checking out.</p><button class="primary" id="openChat">Chat with Genie</button><div class="trust">🛡️ Your order is never placed without your explicit confirmation. Payment and delivery are demo features unless separately integrated.</div></section>
 </main>
+<footer>Made with 💜 by Twiggy Genie · Your food, your rules.</footer>
+<button class="chat-fab" id="chatToggle" aria-label="Open Genie chat">🧞</button>
+<div class="chat hidden" id="chatWindow"><div class="chat-head"><b>🧞 Twiggy Genie</b><button id="chatClose">×</button></div><div class="log" id="chatLog" aria-live="polite"></div><form id="chatForm"><input id="chatInput" placeholder="I'm craving something spicy..." autocomplete="off"><button class="primary" id="chatSend">Send</button></form></div>
+<div class="cart" id="cartDrawer"><aside class="cart-panel"><div style="display:flex;justify-content:space-between"><h2>Your basket 🛍️</h2><button class="secondary" id="cartClose">Close</button></div><div id="cartItems" class="muted">Your basket is empty.</div><div class="cart-line"><b>Subtotal</b><b id="cartSubtotal">₹0</b></div><button class="primary" style="width:100%" id="checkoutBtn">Review & checkout →</button><p class="muted">Final delivery fee and total appear in your Trust Receipt.</p></aside></div>
+<div class="modal" id="setupModal"><section class="modal-card"><h2>Let's make it delicious 💜</h2><p class="muted">Set your preferences so Genie can filter suitable food.</p><form id="profileForm"><div class="fields"><div class="field"><label>Diet</label><select id="diet"><option value="veg">Vegetarian</option><option value="jain">Jain</option><option value="eggetarian">Eggetarian</option><option value="nonveg">Non-vegetarian</option></select></div><div class="field"><label>City</label><select id="city"><option>Bengaluru</option><option>Mumbai</option><option selected>Delhi</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option></select></div><div class="field"><label>Budget per order (₹)</label><input id="budget" type="number" min="1" value="800" required></div></div><label><b>Allergens to avoid</b></label><div class="allergens" id="allergenOptions"></div><button class="primary" id="startBtn" type="submit" style="width:100%">✨ Start discovering</button><div id="profileError" class="muted"></div></form></section></div>
+<div class="toast" id="toast"></div>
 <script>
-const $=id=>document.getElementById(id);let token;
-for(const a of ["gluten","tree_nut","peanut","soy","dairy","egg","shellfish"]){
- const l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.value=a;l.append(c," "+a.replace("_"," "));document.querySelector(".al").append(l)}
-function add(text,cls="msg"){const d=document.createElement("div");d.className=cls;d.textContent=text;$("log").append(d);d.scrollIntoView({block:"nearest"});return d}
-function button(label,fn){const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=fn;$("log").append(b,document.createTextNode(" "));b.scrollIntoView({block:"nearest"});return b}
-async function api(path,body){const r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json",...(token&&{Authorization:"Bearer "+token})},body:JSON.stringify(body)});
- const d=await r.json();if(!r.ok)throw Error(typeof d.detail=="string"?d.detail:"Check the details you entered.");return d}
-$("start").onclick=async()=>{$("error").textContent="";try{
- token=(await api("/api/eval/token",{diet:$("diet").value,city:$("city").value,budget:+$("budget").value,allergens:[...document.querySelectorAll(".al input:checked")].map(c=>c.value)})).token;
- $("setup").hidden=true;$("chat").hidden=false;add("Hi! What would you like to eat?");$("text").focus()}catch(e){$("error").textContent=e.message}};
-let busy=false,confirmBtn;
-async function send(text){if(busy||!text)return;busy=true;$("send").disabled=true;if(confirmBtn)confirmBtn.disabled=true;
- add(text,"msg me");const wait=add("Genie is working…","trace");
- try{const d=await api("/api/chat",{message:text});wait.textContent=d.tools.length?"Steps: "+d.tools.join(", "):"";
-  const receipt=d.reply.startsWith("Genie Trust Receipt");add(d.reply.replaceAll("**",""),receipt?"msg receipt":"msg");
-  if(d.reply.includes("Reply 'yes'"))confirmBtn=button("Confirm order",()=>send("yes"));
-  const m=d.reply.match(/^Order placed\. ID: ([\w-]+)\./);if(m)track(m[1])}
- catch(e){wait.textContent=e.message+" Try sending again."}
- busy=false;$("send").disabled=false}
-function track(id){const line=add("Order status: PLACED","msg");
- const cancel=button("Cancel order",async()=>{try{await api("/api/tools/cancel_order",{order_id:id});cancel.disabled=true}catch(e){add(e.message,"trace")}});
- const timer=setInterval(async()=>{try{const d=await api("/api/tools/track_order",{order_id:id});line.textContent="Order status: "+d.status.replaceAll("_"," ");
-  if(!["PLACED","ACCEPTED"].includes(d.status))cancel.disabled=true;if(["DELIVERED","CANCELLED"].includes(d.status))clearInterval(timer)}catch(e){line.textContent="Tracking paused: "+e.message}},3000)}
-$("bar").onsubmit=e=>{e.preventDefault();if(busy)return;const t=$("text").value.trim();$("text").value="";send(t)};
-</script></body></html>
+const $=id=>document.getElementById(id);let token=null,profile=null,restaurants=[],cart=null,cuisine="",filter="all",selectedRestaurant=null,busy=false,chatStarted=false;
+const allergens=["gluten","tree_nut","peanut","soy","dairy","egg","shellfish"],food=["🍛","🍜","🥘","🍕","🥗","🍱","🥞","🍲"],dishFood=["🍽️","🥘","🍜","🍛","🥗","🫓","🍲","🍝"];
+// Representative cuisine photography from free Unsplash photos (not restaurant-specific venue photos).
+const foodPhotos={
+  dosa:"https://images.unsplash.com/photo-1743517894265-c86ab035adef?auto=format&fit=crop&w=900&q=80",
+  biryani:"https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?auto=format&fit=crop&w=900&q=80",
+  curry:"https://images.unsplash.com/photo-1710091691777-3115088962c4?auto=format&fit=crop&w=900&q=80",
+  pizza:"https://images.unsplash.com/photo-1563297782-f4cba03a3fb9?auto=format&fit=crop&w=900&q=80",
+  dessert:"https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?auto=format&fit=crop&w=900&q=80",
+  paneer:"https://images.unsplash.com/photo-1757715376287-90f24dac4593?auto=format&fit=crop&w=900&q=80"
+};
+function photoForCuisine(value="") {const c=value.toLowerCase();if(c.includes("south")||c.includes("dosa"))return foodPhotos.dosa;if(c.includes("biryani"))return foodPhotos.biryani;if(c.includes("italian")||c.includes("pizza"))return foodPhotos.pizza;if(c.includes("dessert")||c.includes("sweet"))return foodPhotos.dessert;if(c.includes("chinese")||c.includes("street"))return foodPhotos.paneer;return foodPhotos.curry}
+// Dish-specific photos. Each dish family has its own image instead of
+// falling back to the restaurant's cuisine photo.
+const dishPhotoRules = [
+  // Exact North Indian dish matches (specific rules must come before broad rules).
+  [/\b(jeera rice|zeera rice|cumin rice)\b/i, "https://d1w7312wesee68.cloudfront.net/F5krd33cSPKq6_nWbu5oRU0IpqIAhDzA1Ld_acT_Xxk/resize%3Afit%3A720%3A720/plain/s3%3A/toasttab/restaurants/restaurant-176719000000000000/menu/items/1/item-900000022837412081_1772756111.jpg"],
+  [/\b(chole bhature|chola bhatura|chana bhatura)\b/i, "https://b.zmtcdn.com/data/pictures/chains/3/22674363/17770012258ecbc8e6-f52f-40f1-a7ad-bc8055ea755a.png"],
+  [/\b(dal makhani|daal makhani)\b/i, "https://static.wixstatic.com/media/55a0a9_6eccecabd6b443799997930036a4380b~mv2.png"],
+  [/\b(aloo paratha|aloo parantha|potato paratha)\b/i, "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Cw_300%2Ch_300%2Cc_fit/FOOD_CATALOG/IMAGES/CMS/2026/1/19/28fb48f9-fe87-447c-b623-f5f9cfcd8b48_2e142958-9ab1-44c0-a89d-f1d0b0f4624e.jpg"],
+  [/\b(dosa|masala dosa|rava dosa|set dosa|neer dosa)\b/i, "https://images.unsplash.com/photo-1743517894265-c86ab035adef?auto=format&fit=crop&w=700&q=80"],
+  [/\b(idli|medu vada|vada|uttapam|upma)\b/i, "https://images.unsplash.com/photo-1589301760014-d929f3979f9?auto=format&fit=crop&w=700&q=80"],
+  [/\b(biryani|dum biryani)\b/i, "https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?auto=format&fit=crop&w=700&q=80"],
+  [/\b(paneer butter masala|shahi paneer|paneer lababdar)\b/i, "https://images.unsplash.com/photo-1757715376287-90f24dac4593?auto=format&fit=crop&w=700&q=80"],
+  [/\b(palak paneer|saag paneer)\b/i, "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=700&q=80"],
+  [/\b(paneer tikka|tikka)\b/i, "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=700&q=80"],
+  [/\b(butter chicken|chicken curry|chicken masala)\b/i, "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=700&q=80"],
+  [/\b(momos|dumpling)\b/i, "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&q=80"],
+  [/\b(noodles|chow mein|hakka)\b/i, "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=700&q=80"],
+  [/\b(fried rice)\b/i, "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=700&q=80"],
+  [/\b(pizza)\b/i, "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80"],
+  [/\b(pasta|spaghetti|lasagna)\b/i, "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=700&q=80"],
+  [/\b(burger)\b/i, "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80"],
+  [/\b(french fries|fries)\b/i, "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80"],
+  [/\b(sushi)\b/i, "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=700&q=80"],
+  [/\b(pancake|waffle)\b/i, "https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=700&q=80"],
+  [/\b(salad)\b/i, "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80"],
+  [/\b(gulab jamun|jamun)\b/i, "https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?auto=format&fit=crop&w=700&q=80"],
+  [/\b(rasgulla|rasmalai|kheer|ice cream|cake|brownie|dessert|sweet)\b/i, "https://images.unsplash.com/photo-1551024506-0BCCd828d307?auto=format&fit=crop&w=700&q=80"]
+];
+function photoForDish(value="",fallback="") {
+  const name=String(value);
+  const match=dishPhotoRules.find(([pattern])=>pattern.test(name));
+  if(match) return match[1];
+  // Use a stable name-based choice for unrecognized dishes, so different
+  // menu items do not all inherit one restaurant-level image.
+  const generalDishPhotos=[
+    "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=700&q=80"
+  ];
+  const hash=[...name.toLowerCase()].reduce((sum,ch)=>sum+ch.charCodeAt(0),0);
+  return generalDishPhotos[hash%generalDishPhotos.length];
+}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"₹"+Number(n||0).toFixed(0);
+function toast(t){$("toast").textContent=t;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2400)}
+async function api(path, body = {}) {
+  // The FastAPI tool endpoint expects {"args": {...}}.
+  // Profile creation and chat endpoints expect their fields at the top level.
+  const requestBody = path.startsWith("/api/tools/")
+    ? { args: body }
+    : body;
 
+  const response = await fetch(path, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: "Bearer " + token } : {})
+    },
+    body: JSON.stringify(requestBody)
+  });
 
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw Error(
+      typeof data.detail === "string"
+        ? data.detail
+        : "Request failed. Please try again."
+    );
+  }
+
+  return data;
+}
+allergens.forEach(a=>{const l=document.createElement("label"),i=document.createElement("input");i.type="checkbox";i.value=a;l.append(i," "+a.replaceAll("_"," "));$("allergenOptions").append(l)});
+function profileText(){if(profile){$("profileSummary").textContent=profile.diet+" · "+profile.city+" · "+money(profile.budget)+" budget";$("profileSub").textContent="Avoiding: "+(profile.allergens.join(", ").replaceAll("_"," ")||"no listed allergens")}}
+function editProfile(){if(profile){$("diet").value=profile.diet;$("city").value=profile.city;$("budget").value=profile.budget;document.querySelectorAll("#allergenOptions input").forEach(i=>i.checked=profile.allergens.includes(i.value))}$("setupModal").classList.remove("hidden")}
+$("profileForm").onsubmit=async e=>{e.preventDefault();$("profileError").textContent="";const p={diet:$("diet").value,city:$("city").value,budget:Number($("budget").value),allergens:[...document.querySelectorAll("#allergenOptions input:checked")].map(i=>i.value)};if(!p.budget||p.budget<=0){$("profileError").textContent="Enter a valid budget.";return}try{$("startBtn").disabled=true;const d=await api("/api/eval/token",p);token=d.token;profile=p;profileText();$("setupModal").classList.add("hidden");await loadRestaurants();await refreshCart();toast("Your Genie is ready!")}catch(err){$("profileError").textContent=err.message}finally{$("startBtn").disabled=false}};
+async function loadRestaurants(){$("restaurantGrid").innerHTML='<div class="empty">🔮 Finding restaurants...</div>';try{const d=await api("/api/tools/search_restaurants",{cuisine,min_rating:filter==="rating"?4:0,veg_only:filter==="veg"});restaurants=d.restaurants||[];renderRestaurants()}catch(e){$("restaurantGrid").innerHTML='<div class="empty">'+esc(e.message)+'</div>'}}
+function renderRestaurants(){let rows=restaurants;if(filter==="open")rows=rows.filter(r=>r.is_open);if(filter==="rating")rows=rows.filter(r=>Number(r.rating)>=4);$("restaurantGrid").innerHTML="";if(!rows.length){$("restaurantGrid").innerHTML='<div class="empty">No matching restaurants. Try another filter.</div>';return}rows.forEach((r,i)=>{const el=document.createElement("article");el.className="restaurant";el.innerHTML='<div class="food-art"><img src="'+photoForCuisine(r.cuisine)+'" alt="'+esc(r.cuisine||'Restaurant food')+' food" loading="lazy" onerror="this.style.display=\'none\'"><span class="open">'+(r.is_open?"● Open":"● Closed")+'</span></div><div class="rest-body"><div class="rest-row"><span>'+esc(r.name)+'</span><span class="rating">★ '+esc(r.rating??"—")+'</span></div><div class="muted">'+esc(r.cuisine)+' · '+esc(r.city)+'</div><div class="muted">Price band '+esc(r.price_band??"—")+' · View menu →</div></div>';el.onclick=()=>openMenu(r);$("restaurantGrid").append(el)})}
+async function openMenu(r){selectedRestaurant=r;$("menuPanel").classList.remove("hidden");$("menuPanel").innerHTML='<div class="empty">Loading safe menu...</div>';try{const d=await api("/api/tools/get_menu",{restaurant_id:r.id}),items=d.dishes||[];$("menuPanel").innerHTML='<div class="restaurant-banner"><img src="'+photoForCuisine(r.cuisine)+'" alt="'+esc(r.cuisine||"Restaurant")+' food" loading="lazy" onerror="this.style.display=\'none\'"><div class="restaurant-banner-top"><button class="secondary" id="closeMenu">✕ Close</button></div><div class="restaurant-banner-copy"><h2>'+esc(r.name)+'</h2><p>'+esc(r.cuisine)+' · '+esc(r.city)+' · ★ '+esc(r.rating??"—")+' · '+(r.is_open?"Open now":"Currently closed")+'</p></div></div><div class="trust">🛡️ Menu filtered using your diet and allergen preferences.</div><div class="menu-grid" id="dishList"></div>';$("closeMenu").onclick=()=>$("menuPanel").classList.add("hidden");if(!items.length){$("dishList").innerHTML='<div class="empty">No suitable dishes listed.</div>';return}items.forEach((d,i)=>{const el=document.createElement("div");el.className="dish";el.innerHTML='<img class="dish-photo" src="'+photoForDish(d.name,selectedRestaurant?.cuisine)+'" alt="'+esc(d.name)+'" loading="lazy" onerror="this.style.display=\'none\'"><div class="dish-info"><strong>'+esc(d.name)+'</strong><small>'+esc(d.veg_type)+' · '+(d.jain_friendly?"Jain-friendly · ":"")+'🌶️ '+esc(d.spice_level??"—")+' · '+esc(d.prep_minutes??"—")+' min<br>Allergens: '+esc((d.allergens||[]).join(", ")||"Not listed")+'</small><div class="price">'+money(d.price)+'</div><button class="add">＋ Add</button></div>';el.querySelector("button").onclick=async()=>{try{await api("/api/tools/add_to_cart",{dish_id:d.id,quantity:1});await refreshCart();toast("Added to basket ✨")}catch(e){toast(e.message)}};$("dishList").append(el)})}catch(e){$("menuPanel").innerHTML='<div class="empty">'+esc(e.message)+'</div>'}$("menuPanel").scrollIntoView({behavior:"smooth",block:"start"})}
+async function refreshCart(){try{cart=await api("/api/tools/view_cart");$("cartCount").textContent=(cart.items||[]).reduce((s,i)=>s+i.quantity,0);$("cartSubtotal").textContent=money(cart.subtotal);$("cartItems").innerHTML="";if(!cart.items?.length){$("cartItems").textContent="Your basket is empty.";return}cart.items.forEach(i=>{const row=document.createElement("div");row.className="cart-line";row.innerHTML='<span><b>'+esc(i.name)+'</b><br><small>'+i.quantity+' × '+money(i.price)+'</small></span><b>'+money(i.price*i.quantity)+'</b>'; $("cartItems").append(row)})}catch(e){console.warn(e)}}
+function addMsg(t,cls="msg"){const d=document.createElement("div");d.className=cls;d.textContent=t;$("chatLog").append(d);$("chatLog").scrollTop=$("chatLog").scrollHeight;return d}
+function openChat(){ $("chatWindow").classList.remove("hidden");if(!chatStarted){chatStarted=true;addMsg("Hi! I'm your Twiggy Genie 🧞‍♀️ Tell me what you're craving, or ask me to help you choose.")}$("chatInput").focus()}
+async function sendChat(m){if(busy||!m.trim())return;busy=true;$("chatSend").disabled=true;addMsg(m,"msg me");const wait=addMsg("Genie is thinking...");try{const d=await api("/api/chat",{message:m});wait.textContent=d.tools?.length?"🔧 "+d.tools.join(" · "):"";addMsg(d.reply||"No reply received.",(d.reply||"").startsWith("Genie Trust Receipt")?"msg receipt":"msg");const match=(d.reply||"").match(/^Order placed\. ID: ([\w-]+)\./);if(match)track(match[1])}catch(e){wait.textContent=e.message}finally{busy=false;$("chatSend").disabled=false}}
+async function track(id){const row=addMsg("Order "+id+" · PLACED");const poll=async()=>{try{const d=await api("/api/tools/track_order",{order_id:id});row.textContent="Order "+id+" · "+d.status.replaceAll("_"," ")+" · ETA "+d.eta_minutes+" min";if(["DELIVERED","CANCELLED"].includes(d.status))clearInterval(timer)}catch(e){row.textContent="Tracking unavailable: "+e.message;clearInterval(timer)}};const timer=setInterval(poll,5000);poll()}
+$("editProfile").onclick=editProfile;$("cartOpen").onclick=async()=>{$("cartDrawer").classList.add("show");await refreshCart()};$("cartClose").onclick=()=>$("cartDrawer").classList.remove("show");$("cartDrawer").onclick=e=>{if(e.target===$("cartDrawer"))$("cartDrawer").classList.remove("show")};
+$("chatToggle").onclick=()=>{$("chatWindow").classList.contains("hidden")?openChat():$("chatWindow").classList.add("hidden")};$("openChat").onclick=openChat;$("chatClose").onclick=()=>$("chatWindow").classList.add("hidden");$("chatForm").onsubmit=e=>{e.preventDefault();const m=$("chatInput").value.trim();$("chatInput").value="";sendChat(m)};
+$("checkoutBtn").onclick=async()=>{await refreshCart();if(!cart?.items?.length){toast("Your basket is empty.");return}$("cartDrawer").classList.remove("show");openChat();sendChat("Please review my current cart and prepare the Trust Receipt for checkout. Do not place the order yet.")};
+$("searchBtn").onclick=()=>{cuisine=$("searchInput").value.trim();loadRestaurants()};$("searchInput").onkeydown=e=>{if(e.key==="Enter")$("searchBtn").click()};
+document.querySelectorAll(".cat").forEach(b=>b.onclick=()=>{cuisine=b.dataset.cuisine;document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("active",x===b));loadRestaurants()});
+document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));loadRestaurants()});
+</script>
+</body>
+</html>
