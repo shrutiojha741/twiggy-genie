@@ -52,6 +52,86 @@ class Order(Base):
     eta = Column(Float)
 
 
+class FoodPreference(Base):
+    """Persistent, order-derived food preferences for one user."""
+    __tablename__ = "user_food_preferences"
+
+    user_id = Column(String, primary_key=True)
+    cuisine_counts = Column(JSON, default=dict)
+    dish_counts = Column(JSON, default=dict)
+    placed_order_count = Column(Integer, default=0)
+
+
+def _record_food_preferences(db, uid, items):
+    """Learn only from an order that has just been successfully placed."""
+    pref = db.get(FoodPreference, uid)
+    if pref is None:
+        pref = FoodPreference(
+            user_id=uid,
+            cuisine_counts={},
+            dish_counts={},
+            placed_order_count=0
+        )
+        db.add(pref)
+
+    cuisines = dict(pref.cuisine_counts or {})
+    dishes = dict(pref.dish_counts or {})
+
+    for item in items:
+        quantity = max(0, int(item.get("quantity", 0)))
+        if not quantity:
+            continue
+
+        dish_id = item.get("dish_id")
+        dish_name = item.get("name")
+        if dish_id:
+            dishes[dish_name or str(dish_id)] = (
+                int(dishes.get(dish_name or str(dish_id), 0)) + quantity
+            )
+            dish = db.get(Dish, dish_id)
+            if dish:
+                restaurant = db.get(Restaurant, dish.restaurant_id)
+                cuisine = (restaurant.cuisine or "").strip() if restaurant else ""
+                if cuisine:
+                    cuisines[cuisine] = int(cuisines.get(cuisine, 0)) + quantity
+
+    pref.cuisine_counts = cuisines
+    pref.dish_counts = dishes
+    pref.placed_order_count = int(pref.placed_order_count or 0) + 1
+
+
+def get_food_preferences(uid):
+    """Return this user's learned preferences from successfully placed orders."""
+    with Session() as db:
+        pref = db.get(FoodPreference, uid)
+        if not pref:
+            return {
+                "placed_order_count": 0,
+                "favorite_cuisines": [],
+                "frequently_ordered_dishes": []
+            }
+
+        cuisines = sorted(
+            (pref.cuisine_counts or {}).items(),
+            key=lambda item: (-int(item[1]), item[0].lower())
+        )
+        dishes = sorted(
+            (pref.dish_counts or {}).items(),
+            key=lambda item: (-int(item[1]), item[0].lower())
+        )
+        return {
+            "placed_order_count": int(pref.placed_order_count or 0),
+            "favorite_cuisines": [
+                {"name": name, "quantity": int(count)}
+                for name, count in cuisines[:5]
+            ],
+            "frequently_ordered_dishes": [
+                {"name": name, "quantity": int(count)}
+                for name, count in dishes[:8]
+            ]
+        }
+
+
 KNOWN = {
     "gluten", "tree_nut", "peanut",
     "soy", "dairy", "egg", "shellfish"
@@ -494,6 +574,10 @@ def place_order(uid, confirmation_id: str):
             raise ValueError("Confirmation already used")
 
         if not again:
+            # The atomic update above succeeded and this order is now PLACED.
+            # Pending, expired, cancelled and first-step high-value confirmations
+            # never contribute to preference learning.
+            _record_food_preferences(db, uid, o.snapshot or [])
             u.cart = {}
 
         db.commit()
@@ -578,6 +662,7 @@ def cancel_order(uid, order_id: str):
 
 
 TOOLS = [
+    get_food_preferences,
     search_restaurants,
     get_menu,
     add_to_cart,
