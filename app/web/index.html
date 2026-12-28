@@ -1,0 +1,59 @@
+﻿<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twiggy Genie</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b1638;--brinjal:#4a2160;--haldi:#f5b81c;--leaf:#17663f;--mist:#f2eff7;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--mist);color:var(--ink);font:16px/1.5 'Bricolage Grotesque',system-ui,sans-serif}
+header{background:var(--brinjal);color:#fff;padding:20px max(16px,calc(50% - 360px))}h1{margin:0;font-size:2rem;font-weight:800}
+header p{margin:0}main{max-width:720px;margin:auto;padding:16px}
+label{display:block;margin:10px 0}input,select{font:inherit;padding:10px;border:1px solid #bbaecb;border-radius:8px}
+button{font:inherit;font-weight:800;border:0;border-radius:8px;padding:10px 18px;background:var(--haldi);color:var(--ink);cursor:pointer}
+button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.al label{display:inline-block;margin:4px 12px 4px 0}
+.msg{white-space:pre-wrap;padding:10px 14px;border-radius:14px;margin:8px 0;max-width:85%;width:fit-content;background:var(--paper)}
+.me{margin-left:auto;background:var(--brinjal);color:#fff}
+.receipt{font-family:ui-monospace,monospace;font-size:14px;border-top:6px dashed var(--leaf);border-bottom:6px dashed var(--leaf);border-radius:0}
+.trace{font-size:13px;color:#675575}
+#bar{display:flex;gap:8px;position:sticky;bottom:0;background:var(--mist);padding:12px 0}#text{flex:1;min-width:0}
+[hidden]{display:none!important}
+</style></head><body>
+<header><h1>Twiggy Genie</h1><p>Food ordering that checks your diet and asks before it orders.</p></header>
+<main>
+<section id="setup"><h2>Tell Genie how you eat</h2>
+<label>Diet <select id="diet"><option value="veg">Vegetarian</option><option value="jain">Jain</option><option value="eggetarian">Eggetarian</option><option value="nonveg">Non-vegetarian</option></select></label>
+<label>City <select id="city"><option>Bengaluru</option><option>Mumbai</option><option selected>Delhi</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option></select></label>
+<label>Budget per order (Rs) <input id="budget" type="number" min="1" value="800"></label>
+<fieldset class="al"><legend>Allergens to avoid</legend></fieldset>
+<p><button id="start">Start ordering</button></p></section>
+<section id="chat" hidden><div id="log" aria-live="polite"></div>
+<form id="bar"><input id="text" aria-label="Message" placeholder="I want a dosa under 500 rupees" autocomplete="off"><button id="send">Send</button></form></section>
+<p id="error" role="alert"></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);let token;
+for(const a of ["gluten","tree_nut","peanut","soy","dairy","egg","shellfish"]){
+ const l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.value=a;l.append(c," "+a.replace("_"," "));document.querySelector(".al").append(l)}
+function add(text,cls="msg"){const d=document.createElement("div");d.className=cls;d.textContent=text;$("log").append(d);d.scrollIntoView({block:"nearest"});return d}
+function button(label,fn){const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=fn;$("log").append(b,document.createTextNode(" "));b.scrollIntoView({block:"nearest"});return b}
+async function api(path,body){const r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json",...(token&&{Authorization:"Bearer "+token})},body:JSON.stringify(body)});
+ const d=await r.json();if(!r.ok)throw Error(typeof d.detail=="string"?d.detail:"Check the details you entered.");return d}
+$("start").onclick=async()=>{$("error").textContent="";try{
+ token=(await api("/api/eval/token",{diet:$("diet").value,city:$("city").value,budget:+$("budget").value,allergens:[...document.querySelectorAll(".al input:checked")].map(c=>c.value)})).token;
+ $("setup").hidden=true;$("chat").hidden=false;add("Hi! What would you like to eat?");$("text").focus()}catch(e){$("error").textContent=e.message}};
+let busy=false,confirmBtn;
+async function send(text){if(busy||!text)return;busy=true;$("send").disabled=true;if(confirmBtn)confirmBtn.disabled=true;
+ add(text,"msg me");const wait=add("Genie is working…","trace");
+ try{const d=await api("/api/chat",{message:text});wait.textContent=d.tools.length?"Steps: "+d.tools.join(", "):"";
+  const receipt=d.reply.startsWith("Genie Trust Receipt");add(d.reply.replaceAll("**",""),receipt?"msg receipt":"msg");
+  if(d.reply.includes("Reply 'yes'"))confirmBtn=button("Confirm order",()=>send("yes"));
+  const m=d.reply.match(/^Order placed\. ID: ([\w-]+)\./);if(m)track(m[1])}
+ catch(e){wait.textContent=e.message+" Try sending again."}
+ busy=false;$("send").disabled=false}
+function track(id){const line=add("Order status: PLACED","msg");
+ const cancel=button("Cancel order",async()=>{try{await api("/api/tools/cancel_order",{order_id:id});cancel.disabled=true}catch(e){add(e.message,"trace")}});
+ const timer=setInterval(async()=>{try{const d=await api("/api/tools/track_order",{order_id:id});line.textContent="Order status: "+d.status.replaceAll("_"," ");
+  if(!["PLACED","ACCEPTED"].includes(d.status))cancel.disabled=true;if(["DELIVERED","CANCELLED"].includes(d.status))clearInterval(timer)}catch(e){line.textContent="Tracking paused: "+e.message}},3000)}
+$("bar").onsubmit=e=>{e.preventDefault();if(busy)return;const t=$("text").value.trim();$("text").value="";send(t)};
+</script></body></html>
+
+

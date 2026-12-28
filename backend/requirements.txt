@@ -1,0 +1,7 @@
+fastapi==0.168.4
+mcp==1.30.0
+uvicorn
+sqlalchemy
+httpx
+python-dotenv
+pydantic-settings

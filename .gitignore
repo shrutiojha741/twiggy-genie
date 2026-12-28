@@ -1,0 +1,10 @@
+
+.env
+*.db
+
+backend/.venv/
+__pycache__/
+*.pyc
+data/*.zip
+
+.env*
